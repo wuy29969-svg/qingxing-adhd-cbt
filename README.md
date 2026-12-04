@@ -1,10 +1,16 @@
-# Qingxing · 清行 — ADHD & CBT: From Intention to Action
+# 清行 Qingxing · 开始一小步，走神了再接上
 
-**An evidence-informed, local-first tool and reusable AI design skill for everyday executive-function difficulties.**
+**想做，却动不起来？走神回来，又忘了做到哪？** 清行帮你找到一个现在能做的动作，记下停点，下次回来就能接着做。
 
-清行是一款关注 ADHD 相关执行困难的 CBT 启发式自助工具。它面向明明想做事却迟迟无法开始、容易分心、忘记下一步或陷入自责的人，帮助用户找到一个具体的行动，并在需要时调整方法。
+An open-source, local-first ADHD self-help app for getting started and picking up after distractions. Inspired by CBT. The interface is currently in Chinese.
 
-> **Early open-source release · 0.1.0.** The website is based on the V19 implementation (V18's interaction redesign plus its scientific notes). It is not a diagnostic tool, treatment, or clinically validated intervention.
+[本地试用 · Run locally](#run-locally--本地运行) · [研究依据与 AI 设计 Skill](#research-and-agent-skill--研究与技能)
+
+<img src="docs/quick-demo.gif" alt="清行实录：面对写邮件这件事，选择想做但动不起来，看到具体下一步，稍后回来接上任务" width="360">
+
+**一个真实可试的场景。** 想发封邮件却不知道怎么开头，就先写第一句。被打断时留一个停点，回来点「继续这件事」，下一步还在。计时和反馈都可以跳过。
+
+> **Early open-source release · 0.1.0.** 当前开源版基于 V19，可在本地运行。清行是自助工具，产品尚未经过临床验证。
 
 ## What it does · 功能
 
@@ -22,6 +28,8 @@ The public edition removes the private deployment's cloud-summary integration, s
 Requires Node.js 20 or later. No dependency installation is required.
 
 ```sh
+git clone https://github.com/wuy29969-svg/qingxing-adhd-cbt.git
+cd qingxing-adhd-cbt
 npm run dev
 ```
 
