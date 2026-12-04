@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="zh-CN" data-motion-enabled>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f2ee">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="清行">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>清行 · 日常执行与 CBT 自助</title>
+<meta name="description" content="从一小步开始，练习日常任务启动、找回注意、时间安排与情绪调节。">
+<link rel="stylesheet" href="style.css?v=19">
+</head>
+<body>
+<div class="shell">
+<header class="mast">
+  <div class="mast-inner"><a class="brand" href="#thought" aria-label="清行，回到现在"><span class="mark" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none"><path d="M8 25c8 0 16-7 20-17-10 1-20 5-20 13 0 1 .2 3 .5 4Z" fill="#f3e9f5"/><path d="m9 27 13-11m-8 7 7 .5" stroke="#f3e9f5" stroke-width="1.7" stroke-linecap="round"/></svg></span>清行</a>
+  <nav id="nav" aria-label="主导航">
+    <span class="nav-marker" aria-hidden="true" hidden></span>
+    <button data-view="thought" type="button" aria-current="page">现在</button>
+    <button data-view="review" type="button">记录</button>
+    <details id="extraNav"><summary>更多</summary><div class="nav-more"><button type="button" data-view="today">手动拆任务</button><button type="button" data-view="focus">专注与计时</button><button type="button" data-view="learn">方法与说明</button></div></details>
+  </nav></div>
+</header>
+<main>
+<div id="notice" class="notice" hidden role="status"></div>
+<section class="view" id="today"><div class="page-intro"><h1>拆任务</h1><p>把今天要做的事，改写成一个能立刻开始的动作。</p></div>
+  <div class="two-col">
+    <article class="panel task-panel"><div class="section-head"><div><h2>今天，先完成什么？</h2></div><span class="pill">小步推进</span></div>
+      <form id="planForm"><label for="goal">你现在想完成什么？</label><input id="goal" maxlength="120" placeholder="如：把要寄的包裹准备好">
+      <label for="step">选一个小动作开始</label><div class="suggest-list" id="planSuggestions"><button type="button" data-plan="找到需要用的材料，先处理其中一项">先处理一项</button><button type="button" data-plan="选一个熟悉的动作，只做第一步">做熟悉的第一步</button><button type="button" data-plan="说出缺的信息，先核对其中一项">找出一个卡点</button></div><input id="step" maxlength="160" placeholder="如：找个盒子，先装好一件东西">
+      <div class="field-row"><div><label for="measure">做完后想检查什么？（可选）</label><input id="measure" maxlength="120" placeholder="如：东西装好，地址核对过"></div></div>
+      <div class="actions"><button type="submit" class="primary">保存并去开始</button><button type="button" class="secondary" id="fillExample">看看示例</button></div></form>
+      <div id="savedPlan" class="saved-plan" hidden></div>
+    </article>
+    <article class="panel state-panel"><h2>现在的你怎么样？</h2><p class="muted">只观察，不给自己打分。</p>
+    <label for="energy">精神能量 <output id="energyOut">5 / 10</output></label><input type="range" id="energy" min="0" max="10" value="5">
+    <label for="stress">焦虑与内耗 <output id="stressOut">5 / 10</output></label><input type="range" id="stress" min="0" max="10" value="5">
+    <div id="stateTip" class="gentle"><span class="mini-icon">◌</span><p>无须等到状态完美才开始。试试一个轻量任务。</p></div>
+    <button id="saveState" class="secondary full">记录此刻状态</button></article>
+  </div>
+</section>
+
+<section class="view" id="focus">
+  <div class="page-intro"><h1 id="focusHeading">继续这件事</h1></div>
+  <div class="focus-layout"><article class="panel timer-panel"><div class="section-head"><h2>下一步</h2></div>
+    <div class="current-task" id="taskPreview">可以在下方写本轮任务。</div>
+    <details id="taskEdit" class="task-disclosure"><summary>记下停点与下一步</summary>
+      <form id="taskCueForm"><label for="taskCueName">当前任务</label><input id="taskCueName" maxlength="160" required>
+      <label for="taskCueProgress">已做到（可选）</label><input id="taskCueProgress" maxlength="200" placeholder="如：核对了收件地址">
+      <label for="taskCueNext">下一步（可选）</label><input id="taskCueNext" maxlength="240" placeholder="如：找一只合适的盒子">
+      <div class="actions"><button type="submit" class="secondary">保存任务停点</button><button type="button" id="clearTaskCue" class="text-button" hidden>结束当前任务</button></div></form>
+    </details>
+    <details id="focusOptions" class="task-disclosure focus-options"><summary>需要一小段计时 <span class="pill" id="timerMode" hidden>尚未开始</span></summary>
+    <label for="focusTask">本轮任务</label><input id="focusTask" maxlength="160" placeholder="如：把报销单缺的两项填上">
+    <div class="time-picks" id="timePicks" aria-label="选择专注时长"><button data-mins="2">2 分钟</button><button data-mins="5">5 分钟</button><button data-mins="10" class="selected">10 分钟</button><button data-mins="15">15 分钟</button><button data-mins="25">25 分钟</button></div>
+    <details class="task-disclosure" id="estimatePanel"><summary>预估用时（可选）</summary><label for="estimateMinutes">这一步大约要几分钟？</label><input id="estimateMinutes" type="number" min="1" max="240" step="1" inputmode="numeric" placeholder="分钟"><p class="muted">做完可以和本段计时对照。倒计时仍按上方选的时长运行。</p></details>
+    <div class="clock-wrap"><svg class="clock-ring" viewBox="0 0 240 240"><circle cx="120" cy="120" r="107" fill="none" stroke="#e2e9e1" stroke-width="4"/><circle id="progress" cx="120" cy="120" r="107" fill="none" stroke="#47725e" stroke-width="5" stroke-linecap="round" transform="rotate(-90 120 120)" stroke-dasharray="672.3" stroke-dashoffset="0"/></svg><div class="clock-center"><span id="clockLabel">专注时间</span><div id="clock" aria-live="off">10:00</div><span id="clockHint">不需要完美，只需要开始</span></div></div>
+    <div class="actions center"><button id="startTimer" class="primary">开始专注</button><button id="resetTimer" class="secondary">重置</button></div>
+    <button id="endTimer" class="text-button">结束并记录本轮</button>
+    <div id="sessionReflection" class="reflection" hidden><h3>本轮结束。观察一下。</h3><p id="estimateResult" class="muted" hidden></p><label for="sessionResult">这一轮做得怎么样？</label><div class="suggest-list" id="resultSuggestions"><button type="button" data-result="完成了这一小步">完成了</button><button type="button" data-result="完成了一部分">完成了一部分</button><button type="button" data-result="暂时没有完成">暂时没完成</button></div><input id="sessionResult" maxlength="200" placeholder="例如：把收件信息核对了一遍">
+    <div class="actions"><button class="primary" id="saveSession">保存本轮</button><button class="secondary" id="skipSession">不记录</button></div></div>
+  <button class="text-button" id="restTimer" type="button">计时休息 5 分钟</button>
+  </details>
+  <button type="button" id="focusReturn" class="text-button" data-practice="attention">走神了，帮我接上</button>
+  <details id="distractionPanel" class="task-disclosure"><summary>暂存一个分心念头</summary><p class="muted">记一两个词，回到下一步。</p>
+    <form id="distractionForm" class="inline-form"><input id="distraction" maxlength="180" placeholder="突然想到……" aria-label="走神内容"><button class="primary" type="submit">放下</button></form><ul id="distractionList" class="distraction-list"></ul>
+  </details>
+  </article></div>
+</section>
+
+<section class="view active" id="thought" aria-label="现在">
+<div class="opening" id="opening">
+  <div class="opening-work"><div class="pane-content">
+  <h1 id="openingPrompt" tabindex="-1">现在，哪里卡住了？</h1>
+  <div id="homeRecovery" class="home-recovery" hidden>
+    <aside id="currentTaskCard" class="current-task task-cue" aria-label="当前任务" hidden>
+      <span class="eyebrow">接上这件事</span><strong id="currentTaskName"></strong><p id="currentTaskProgress" hidden></p><p id="currentTaskNext" hidden></p>
+      <button type="button" class="secondary" id="resumeCurrentTask">继续这件事</button>
+    </aside>
+    <div id="guideResume" class="guide-resume" hidden><button class="secondary" type="button" id="resumeGuide">继续上次引导</button><button class="text-button" type="button" id="discardGuide">结束上次</button></div>
+  </div>
+  <p id="openingIntro" class="opening-intro">挑最接近的一项，先做一点。</p>
+  <fieldset id="initialChoices" class="opening-options" aria-labelledby="openingPrompt">
+    <button class="line-choice primary-choice" type="button" data-quick="start">想做，但动不起来</button>
+    <button class="line-choice core-choice" type="button" data-guide="attention">走神了，想回来</button>
+    <button class="line-choice" type="button" data-guide="organize">事情太多，理不清</button>
+    <button class="line-choice" type="button" data-guide="pressure">心里紧，想缓一缓</button>
+    <button class="line-choice" type="button" data-guide="recover">太累，想先歇会儿</button>
+    <details id="moreSituations" class="home-disclosure"><summary>其他情况</summary><div class="opening-options">
+      <button class="line-choice" type="button" data-guide="start">说不清卡在哪</button>
+      <button class="line-choice" type="button" data-guide="time">想腾一点时间</button>
+    </div></details>
+  </fieldset>
+  <div id="quickTrail" class="quick-trail" hidden><span id="quickTrailText"></span><button class="text-button" id="quickBack" type="button">返回</button></div>
+  <div id="startTraining" class="start-flow" hidden></div>
+  <div class="own-actions" id="ownActions"><button class="secondary own" type="button" id="resumeDraft" hidden>继续上次思维练习</button><button class="text-button own" type="button" id="ownScene">完整思维练习</button></div>
+  </div></div>
+  <div class="opening-scene">
+    <div class="scene-art calm-art" aria-hidden="true"><svg viewBox="0 0 560 230" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="calmSky" x2="0" y2="1"><stop stop-color="#e8ddeb"/><stop offset="1" stop-color="#e9e8dc"/></linearGradient></defs><rect width="560" height="230" fill="url(#calmSky)"/><circle cx="406" cy="63" r="35" fill="#f9f1e5"/><path d="M0 154Q126 86 244 143T560 114V230H0Z" fill="#d4c7db"/><path d="M0 186Q102 124 244 173T560 137V230H0Z" fill="#bcb4c8"/><path d="M0 216Q141 168 282 202T560 172V230H0Z" fill="#a8b5a9"/><path d="M269 230Q346 209 323 197T348 171" fill="none" stroke="#efede4" stroke-width="8" stroke-linecap="round"/></svg></div>
+    <div class="scene-story"><span class="scene-label">清行 · 日常执行与 CBT 自助</span><p>慢一点，<br>找回自己的节奏。</p><div class="scene-description">开始一件事、找回注意，或者先照顾此刻的状态。</div></div>
+  </div>
+</div>
+<div class="exercise" id="exerciseBody" hidden><div class="pane-content">
+<header class="exercise-meta"><button class="text-button" type="button" id="backOpening">回到开头</button><div class="step-progress"><span id="stepCount" aria-live="polite">第 1 步，共 5 步</span><div class="meter" id="stepMeter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div></header>
+<div class="recall" id="recall" hidden><span id="recallLabel"></span><p id="recallText"></p></div>
+<form id="thoughtForm" novalidate>
+<div class="worksheet" data-step><h1 id="situationPrompt" tabindex="-1">刚才发生了什么？</h1><p class="worksheet-line">写得像给朋友复述一样。不用解释原因。</p><label class="sr-only" for="situation">刚才发生了什么？</label><textarea id="situation" rows="4" maxlength="800" required placeholder="例如：我打开了报销页面，但今天还没填完。"></textarea></div>
+<div class="worksheet" data-step hidden><h1 tabindex="-1">你当时怎么想？</h1><label class="sr-only" for="automatic">你当时怎么想？</label><textarea id="automatic" rows="4" maxlength="800" required placeholder="写下脑子里冒出来的原话。"></textarea></div>
+<div class="worksheet" data-step hidden><h1 tabindex="-1">当时，你有什么感受？</h1><label for="emotion">这个感受有多强？ <output id="emotionOut">5 / 10</output></label><div class="inline-form"><select id="emotionKind" aria-label="主要情绪"><option>焦虑</option><option>挫败</option><option>羞愧</option><option>烦躁</option><option>难过</option><option>其他</option></select><input type="range" id="emotion" min="0" max="10" value="5"></div><label for="reaction">后来做了什么？（可选）</label><textarea id="reaction" rows="3" maxlength="800" placeholder="例如：我看了两次那张表，后来关掉了页面。"></textarea></div>
+<div class="worksheet" data-step hidden><h1 tabindex="-1">这句话，真的说明了全部吗？</h1>
+<p class="worksheet-line">我们不是要强迫你乐观。先看看：这是一件发生的事，还是你对自己的评价？</p>
+<div class="guided-callout"><b>举个例子</b><p>「这题没做出来」是事实。「我永远学不会」是对未来的猜测。下面选一句你觉得最接近事实的说法，也可以跳过。</p></div>
+<div id="reframeChoices" class="suggest-list"></div>
+<details class="evidence-notes" id="evidenceNotes"><summary>我想再想一想（可选）</summary>
+<div class="evidence-fields"><label for="evidenceFor">实际发生了什么，让我这么想？</label><textarea id="evidenceFor" rows="2" maxlength="800"></textarea><label for="evidenceAgainst">有没有其他可能？</label><textarea id="evidenceAgainst" rows="2" maxlength="800"></textarea></div></details>
+<details class="custom-answer" id="customBalanced"><summary>我想自己写一句（可选）</summary><label for="balanced">换个角度看这件事</label><textarea id="balanced" rows="3" maxlength="800" placeholder="例如：我卡在表格的一栏，可以先问清楚。"></textarea></details></div>
+<div class="worksheet" data-step hidden><h1 tabindex="-1">下一步，做什么最容易？</h1><p class="worksheet-line">仅仅想通不一定马上有用。选一件小事试试，看看实际发生了什么。也可以休息或先保存。</p>
+<div id="actionChoices" class="suggest-list action-choices"></div>
+<div id="selectedAction" class="guided-callout" hidden><b>你选择的小步骤</b><p id="selectedActionText"></p></div>
+<details class="custom-answer" id="customAction"><summary>我有自己的做法（可选）</summary><label for="action">接下来做一件什么事？</label><textarea id="action" rows="2" maxlength="240" placeholder="写一个现在可以做的小动作"></textarea></details>
+<details class="custom-answer" id="optionalPrediction"><summary>想记录担心的结果或感受（可选）</summary><label for="prediction">我担心尝试后会发生什么？</label><textarea id="prediction" rows="2" maxlength="240" placeholder="例如：我担心问了以后还是不清楚怎么填。"></textarea><label for="emotionAfter">此刻的情绪强度 <output id="afterOut">5 / 10</output></label><input type="range" id="emotionAfter" min="0" max="10" value="5"></details><p class="muted">不用证明自己，不必让情绪分数下降。没选行动，也可以保存。</p></div>
+<p id="stepError" class="step-error" role="alert" hidden></p>
+<div class="exercise-actions"><button class="secondary" id="stepBack" type="button" hidden>上一步</button><button class="primary" id="stepNext" type="button">下一步</button><button class="primary" id="stepSave" type="submit" hidden>选好了，去试试</button><button class="text-button" type="button" id="saveOnly" hidden>仅保存练习</button></div><p class="draft-note" id="draftNote" hidden>已暂存在这个浏览器，离开也能回来继续。</p>
+</form>
+<details class="example" id="examplePanel"><summary>看看例子</summary><div class="example-body"><p id="cueText">「我太懒了」是评价。「我打开了表格，但没填完」是发生的事。</p><button class="text-button" type="button" id="thoughtExample">用生活事务示例走一遍</button></div></details>
+</div></div>
+<details id="understandSelf" class="privacy evidence-fold">
+  <summary>理解自己</summary>
+  <p class="muted">遇到困难时，按需看一条。研究描述的是群体，单个现象无法判断一个人是否有 ADHD。</p>
+  <details class="evidence-topic" data-topic="start"><summary>事情太大，不知道怎么开始</summary><div>
+    <p><b>常见现象</b> 想做完一件事，眼前却没有明确的第一步。</p>
+    <p><b>研究与可能原理</b> 成人 ADHD 的执行功能研究观察到群体差异。一个可能的负担是同时要决定顺序、留住目标，还要动手。</p>
+    <p><b>试一个动作</b> 把「整理房间」缩成「把桌上的杯子放回去」。先只做这一件。</p>
+    <div class="evidence-links"><button class="secondary" type="button" data-practice="start" data-barrier="scope">试一次任务启动</button><a href="https://pubmed.ncbi.nlm.nih.gov/33620582/" target="_blank" rel="noopener noreferrer">成人认知系统综述</a></div>
+  </div></details>
+  <details class="evidence-topic" data-topic="motivation"><summary>知道要做什么，还是迟迟不动</summary><div>
+    <p><b>常见现象</b> 没有迫在眉睫的后果时，很难把意愿变成动作。</p>
+    <p><b>研究与可能原理</b> 一组金钱选择研究发现，ADHD 群体平均更偏向较近的回报。任务的吸引力、疲劳和成功预期也可能有关，实验不能说明某个人为什么拖延。</p>
+    <p><b>试一个动作</b> 先做一个立刻看得见的变化，比如起草一句。做完后再决定是否继续。</p>
+    <div class="evidence-links"><button class="secondary" type="button" data-practice="start" data-barrier="inertia">试一次低门槛启动</button><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5049699/" target="_blank" rel="noopener noreferrer">延迟折扣荟萃分析</a></div>
+  </div></details>
+  <details class="evidence-topic" data-topic="attention"><summary>一被打断，就接不上刚才的事</summary><div>
+    <p><b>常见现象</b> 看完一条消息回来，忘了刚才在处理哪一项。</p>
+    <p><b>研究与可能原理</b> 成人认知研究观察到注意维持与反应稳定性差异。切换时，原来的线索可能变得不容易找到。</p>
+    <p><b>试一个动作</b> 先把新念头暂存在一处，回来时只找最后做到的位置和紧接的一步。</p>
+    <div class="evidence-links"><button class="secondary" type="button" data-practice="attention">练习找回注意</button><a href="https://pubmed.ncbi.nlm.nih.gov/24379644/" target="_blank" rel="noopener noreferrer">成人 CBT 分心应对模块</a></div>
+  </div></details>
+  <details class="evidence-topic" data-topic="memory"><summary>步骤一多，就记不住做到哪了</summary><div>
+    <p><b>常见现象</b> 开着资料、表格和消息，来回切换几次就忘了下一步。</p>
+    <p><b>研究与可能原理</b> 成人工作记忆研究观察到群体平均差异。同时保留和操作几条信息，会让一些人更费力。</p>
+    <p><b>试一个动作</b> 只留一句「我做到哪、接着做什么」，下次直接读回它。</p>
+    <div class="evidence-links"><button class="secondary" type="button" id="practiceTaskCue">记下任务停点</button><a href="https://pubmed.ncbi.nlm.nih.gov/23688211/" target="_blank" rel="noopener noreferrer">成人工作记忆荟萃分析</a></div>
+  </div></details>
+  <details class="evidence-topic" data-topic="time"><summary>以为几分钟能做完，结果花了很久</summary><div>
+    <p><b>常见现象</b> 一开始很难把步骤或反复修改的时间算进去。</p>
+    <p><b>研究与可能原理</b> 时间知觉实验发现，ADHD 群体有时对短时长的辨别或估计更不稳定。秒级实验无法直接解释日常计划。</p>
+    <p><b>试一个动作</b> 任选一小段先估时，做完看一眼计时时长，给下次的估算留一点余量。</p>
+    <div class="evidence-links"><button class="secondary" type="button" id="practiceEstimate">试试预估用时</button><a href="https://pubmed.ncbi.nlm.nih.gov/34923055/" target="_blank" rel="noopener noreferrer">时间知觉荟萃分析</a></div>
+  </div></details>
+  <details class="evidence-topic" data-topic="emotion"><summary>一次卡住，越想越难重新开始</summary><div>
+    <p><b>常见现象</b> 本来只是没交上表格，后来变成了「我什么都办不好」。</p>
+    <p><b>研究与可能原理</b> 成人研究发现 ADHD 与情绪调节困难有关联。挫败时，强烈感受可能暂时占据注意，其他原因也会造成类似困难。</p>
+    <p><b>试一个动作</b> 只说一句看得见的事实，再决定做个小动作、换办法，或先休息。</p>
+    <div class="evidence-links"><button class="secondary" type="button" data-practice="pressure">练习缓解内耗</button><a href="https://pubmed.ncbi.nlm.nih.gov/32164655/" target="_blank" rel="noopener noreferrer">成人情绪调节荟萃分析</a></div>
+  </div></details>
+</details>
+</section>
+
+<section class="view" id="review"><div class="page-intro"><span class="eyebrow">观察记录</span><h1>回顾自己的进展。</h1><p>看看哪些做法真的有帮助。没有做到，也不是失败。</p></div>
+<details id="effectiveMethods" class="privacy" hidden><summary>我的有效做法</summary><p class="muted">近期实际做到了、而且你标记为有帮助的做法。</p><ul id="effectiveList" class="effective-list"></ul></details>
+<div class="panel history"><div class="section-head"><h2>最近记录</h2></div><div id="history"></div></div>
+<details class="privacy"><summary>查看近七天的专注记录</summary><div class="stats"><article><span>近七天记录</span><strong id="statSessions">0</strong><small>个专注片段</small></article><article><span>记录的专注时长</span><strong id="statMinutes">0</strong><small>分钟</small></article><article><span>思维练习</span><strong id="statThoughts">0</strong><small>次</small></article></div>
+<div class="panel"><div class="section-head"><h2>近七天的专注片段</h2><span class="pill">仅根据保存的记录</span></div><div id="weeklyChart" class="weekly-chart"></div><p class="muted">这里只统计已经保存的专注片段。</p></div>
+</details><details class="privacy"><summary>隐私、备份与数据管理</summary><p>全部原始记录和草稿均保存在当前浏览器。本开源版没有云端同步或自动上传功能。请谨慎使用共享设备。</p><div class="actions"><button class="secondary" id="exportData">备份本机记录</button><button class="secondary" id="importData" type="button">导入旧记录</button><input id="importFile" type="file" accept=".json,application/json" hidden><p class="muted" id="importStatus" role="status">安装到桌面后若记录没有出现，可用之前的备份文件导入。导入在当前设备处理，不会上传。</p><button class="danger" id="clearData">清除本机练习记录</button></div></details></section>
+
+<section class="view" id="learn"><div class="page-intro"><span class="eyebrow">CBT 工具箱</span><h1>认识 CBT，试一个小改变。</h1><p>CBT（认知行为疗法）关注想法、感受和行动如何互相影响。比如「这次没做完」不等于「我永远做不到」。清行提供可选的自助练习，不是治疗，也不要求你有任何诊断。</p></div>
+<div class="learning-grid"><article class="panel"><span class="module-icon">◉</span><h2>组织与任务启动</h2><p>把一个抽象目标转成动作、时间片段和完成证据。目标太大，就先找到下一步。</p><button class="secondary" data-view="today">练习任务拆解</button></article><article class="panel"><span class="module-icon">◷</span><h2>应对分心</h2><p>调整手头环境，使用短时专注、暂存干扰及活动休息。不以完全不走神为目标。</p><button class="secondary" data-view="focus">开始专注实验</button></article><article class="panel"><span class="module-icon">◇</span><h2>更平衡的思考</h2><p>识别自动出现的严厉结论，用事实支持与反证整理出可行的解释和下一步行动。</p><button class="secondary" data-view="thought">打开练习首页</button></article><article class="panel"><span class="module-icon">▤</span><h2>复盘与维持</h2><p>每周观察完成了什么、哪种环境更有效、下一周只试一个调整。不设连续打卡惩罚。</p><button class="secondary" data-view="review">查看观察记录</button></article></div>
+<article class="panel boundaries"><h2>关于这个工具</h2><label class="share-check"><input type="checkbox" id="motionFollowSystem"> 动效跟随系统设置</label><p>这里是日常执行功能与 CBT 自助练习，不是标准化 CBT 治疗、诊断工具或医疗服务。无论你是否患有 ADHD，都可以使用这些策略。若注意力困难、冲动、自责或焦虑持续影响学习和生活，请尽早向精神心理科或合格的心理治疗专业人员寻求评估。</p><p>专业评估会结合童年表现、多个生活场景、睡眠和情绪等因素。如果已经接受诊疗，请遵照专业人员的建议。</p><h3>参考资料</h3><ul><li><a href="https://pubmed.ncbi.nlm.nih.gov/20736471/" target="_blank" rel="noopener noreferrer">Safren 等：成人 ADHD 的结构化 CBT 随机试验（研究对象已接受药物治疗）</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3874265/" target="_blank" rel="noopener noreferrer">成人 ADHD 的 CBT 模块与实践（Sprich 等）</a></li><li><a href="https://www.nice.org.uk/guidance/ng87/chapter/Recommendations" target="_blank" rel="noopener noreferrer">NICE：ADHD 诊断与管理指南</a></li><li><a href="https://www.nimh.nih.gov/health/publications/attention-deficit-hyperactivity-disorder-what-you-need-to-know" target="_blank" rel="noopener noreferrer">NIMH：ADHD 信息与管理方法</a></li></ul></article>
+<details class="privacy evidence-fold" id="scienceNotes">
+  <summary>科学依据与开发者说明</summary>
+  <p class="muted">下面区分研究观察、可能机制与清行的设计判断。研究结果描述群体，个体的困难可能有不同原因。</p>
+  <details class="evidence-topic"><summary>任务启动：明明想做，为什么动不起来？</summary><div>
+    <p><b>研究发现</b> 延迟折扣的荟萃分析发现，ADHD 群体在实验中平均更偏向较近的金钱回报。现实中的启动也可能受任务是否清楚、预期能否做成、疲劳等影响。</p>
+    <p><b>设计依据</b> 清行把远目标缩成眼下能完成的一步，例如先写一句草稿，并允许根据卡点换做法。明确第一步可以少做一次决定，也让进展更快可见。</p>
+    <p><b>证据局限</b> 金钱选择实验不能解释某个人为何拖延，也没有验证清行的提示效果。</p>
+    <p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5049699/" target="_blank" rel="noopener noreferrer">Jackson 与 MacKillop：金钱延迟折扣荟萃分析</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3874265/" target="_blank" rel="noopener noreferrer">Sprich 等：成人 ADHD 的 CBT 模块</a></p>
+  </div></details>
+  <details class="evidence-topic"><summary>注意力中断：为什么回来时接不上？</summary><div>
+    <p><b>研究发现</b> 成人研究观察到注意维持和反应稳定性存在组间差异。切换任务后，原来的目标和做到哪一步可能一时想不起来。</p>
+    <p><b>设计依据</b> 把分心念头暂记一两个词，再读回停点和下一步。这样可能减少反复搜索原任务的负担，也允许稍后再处理打断你的事。</p>
+    <p><b>证据局限</b> 实验任务与日常中断有差别，研究未证明所有人都适合暂存念头。</p>
+    <p><a href="https://pubmed.ncbi.nlm.nih.gov/33620582/" target="_blank" rel="noopener noreferrer">成人 ADHD 认知领域系统综述</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3874265/" target="_blank" rel="noopener noreferrer">Sprich 等：成人 CBT 的分心延后策略</a></p>
+  </div></details>
+  <details class="evidence-topic"><summary>工作记忆负担：为什么步骤一多就忘了？</summary><div>
+    <p><b>研究发现</b> 工作记忆指暂时留住并使用信息的能力。成人 ADHD 荟萃分析发现，语言和视觉空间任务表现平均有差异，差异大小受任务条件影响。</p>
+    <p><b>设计依据</b> 用当前任务卡保存目标、进度和下一步，回来时直接读。把信息放在眼前，可以少记几件事。</p>
+    <p><b>证据局限</b> 这项设计提供外部支持，它改善工作记忆或迁移到其他情境的效果尚未验证。</p>
+    <p><a href="https://pubmed.ncbi.nlm.nih.gov/23688211/" target="_blank" rel="noopener noreferrer">Alderson 等：成人 ADHD 与工作记忆荟萃分析</a></p>
+  </div></details>
+  <details class="evidence-topic"><summary>时间感知：为什么预估和计时常对不上？</summary><div>
+    <p><b>研究发现</b> 时间知觉实验发现，ADHD 群体在短时长的辨别或估计上平均较不稳定。日常用时还受任务复杂度、中断和遗漏步骤影响。</p>
+    <p><b>设计依据</b> 可以先估一小段用时，结束后对照本段计时，为下次留出余量。差值只是估算线索，计时也无法衡量实际专注。</p>
+    <p><b>证据局限</b> 毫秒到秒级的实验结果，不能直接外推到一天的安排，也没有证明这项对照能提高时间管理能力。</p>
+    <p><a href="https://pubmed.ncbi.nlm.nih.gov/34923055/" target="_blank" rel="noopener noreferrer">Marx 等：ADHD 时间知觉荟萃分析</a></p>
+  </div></details>
+  <details class="evidence-topic"><summary>情绪内耗：为什么一次卡住会变成反复自责？</summary><div>
+    <p><b>研究发现</b> 成人荟萃分析发现 ADHD 与情绪调节困难相关。一种可能是，挫败和反复自我评价暂时占住注意力，让下一步更难决定。</p>
+    <p><b>设计依据</b> 先区分发生的事实与对自己的评价，再由你决定做一个可撤回的动作、换办法或休息。暂停也是合理选择。</p>
+    <p><b>证据局限</b> 这类困难也可出现在其他情境或状况中，单凭自责或情绪波动无法判断 ADHD。</p>
+    <p><a href="https://pubmed.ncbi.nlm.nih.gov/32164655/" target="_blank" rel="noopener noreferrer">Beheshti 等：成人 ADHD 与情绪调节荟萃分析</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3874265/" target="_blank" rel="noopener noreferrer">Sprich 等：成人 CBT 的思维应对策略</a></p>
+  </div></details>
+  <details class="evidence-topic"><summary>开发者说明与使用边界</summary><div>
+    <p>清行的初衷是让卡住时更容易做出第一步，中断后更容易接上。研究用来提出和约束设计，实际反馈用来调整辅助。你可以按需使用、跳过、暂停，或自己接着做。</p>
+    <p>AI 参与了资料整理、文案和代码开发，以及测试编写。资料核对和浏览器测试用于验证内容与功能，无法代替临床验证。</p>
+    <p>原始训练记录、任务停点、预估时间、草稿和互动反馈全部保存在当前浏览器。本开源版不上传记录。</p>
+    <p>清行是自助辅助工具，不提供诊断、用药建议或专业治疗，也不承诺疗效。困难若持续影响生活，可以寻求合格专业人员的评估或支持。</p>
+    <p><a href="https://www.nice.org.uk/guidance/ng87/chapter/recommendations" target="_blank" rel="noopener noreferrer">NICE NG87：ADHD 诊断与管理指南</a></p>
+  </div></details>
+</details>
+</section>
+<footer>CBT 自助练习 · 默认仅本机记录<div class="footer-tools"><button class="text-button" id="installApp" type="button">添加到主屏幕</button><button class="text-button" type="button" data-view="learn">方法与说明</button></div></footer>
+</main>
+<dialog id="installDialog" class="confirm install-dialog" aria-labelledby="installTitle"><form method="dialog"><div class="install-brand"><img src="/icons/icon-192.png" alt="" width="56" height="56"><div><h2 id="installTitle">将清行放到主屏幕</h2><p class="muted">像 App 一样打开</p></div></div><ol><li>在 Safari 中打开清行。</li><li>轻点分享，选择「添加到主屏幕」。</li><li>打开「作为网页 App 打开」（如有），再点添加。</li></ol><p class="muted">其他浏览器也可从菜单中选择安装。首次安装请联网打开；如果新 App 中没有旧记录，请先备份，再导入。</p><div class="actions"><button class="primary" id="nativeInstall" type="button" hidden>安装清行</button><button class="secondary" value="close">知道了</button></div></form></dialog>
+<dialog id="confirmAction" class="confirm" aria-labelledby="confirmHeading" aria-describedby="confirmMessage"><form method="dialog"><h2 id="confirmHeading">请确认</h2><p id="confirmMessage"></p><div class="actions"><button value="cancel" class="secondary" autofocus>取消</button><button value="accept" id="confirmAccept" class="primary">继续</button></div></form></dialog>
+</div>
+<script src="vendor/motion-14.14.0.js" defer></script>
+<script src="motion.js?v=19" defer></script>
+<script src="start-training.js?v=19" defer></script>
+<script src="backup.js?v=19" defer></script>
+<script src="app.js?v=19" defer></script>
+<script src="pwa.js?v=19" defer></script>
+</body>
+</html>

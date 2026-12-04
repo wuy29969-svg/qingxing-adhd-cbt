@@ -1,0 +1,10 @@
+# Evidence to design: what can and cannot be inferred
+
+- **Initiation:** Reward-delay and procrastination studies motivate low-friction, concrete next actions, but do not prove a particular micro-action protocol. Avoid claiming that motivation can be explained solely by dopamine. See [Jackson & MacKillop, meta-analysis](https://pmc.ncbi.nlm.nih.gov/articles/PMC5049699/).
+- **Attention and working memory:** Adult ADHD cognitive reviews report group-level differences; individual needs vary. Keep a visible task cue and preserve progress instead of requiring recall of lengthy instructions. See [Onandia-Hinchado et al., systematic review](https://pubmed.ncbi.nlm.nih.gov/33620582/).
+- **Time:** Perceptual timing studies motivate optional time estimation and comparison, not judgments of personal competence. See [Marx et al., meta-analysis](https://pubmed.ncbi.nlm.nih.gov/34923055/).
+- **Emotion and self-criticism:** Allow ordinary language, balanced alternative explanations, rest, and user-led next steps. Do not require positive thinking or lower distress scores. See [adult ADHD emotion dysregulation meta-analysis](https://pubmed.ncbi.nlm.nih.gov/32164655/).
+- **CBT:** Structured adult CBT includes organizational planning, coping with distraction, and adaptive thinking; implementing pieces in a website is not the same as delivering structured CBT. See [Sprich et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC3874265/) and [NICE NG87](https://www.nice.org.uk/guidance/ng87/chapter/recommendations).
+- **Cognitive accessibility:** W3C guidance recommends discoverable important actions, clear language, predictable structure, fewer memory demands and user control. It is design guidance, not a trial of clinical outcomes. See [COGA guidance](https://www.w3.org/TR/coga-usable/).
+
+Treat each interface choice as a hypothesis. In a project with actual research resources, check the primary sources and retain limitations. Report country, age and population differences where relevant. Do not translate adult group-level findings into personal diagnoses.
